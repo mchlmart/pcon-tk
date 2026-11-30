@@ -26,13 +26,14 @@ def read_position(n):
     }
 
 i = 0
-with open("positions.txt","w") as f:
-    while(1):
-        try:
-            f.write(f"{i+1} pos: {read_position(i)}\n")
-            i += 1
-        except Exception as e:
-            print(f"error: {type(e).__name__}")
-            break
-        finally:
-            instrument.serial.close()
+try:
+    with open("positions.txt","w") as f:
+        while(1):
+            try:
+                f.write(f"{i+1} pos: {read_position(i)}\n")
+                i += 1
+            except Exception as e:
+                print(f"error: {type(e).__name__}")
+                break
+finally:
+    instrument.serial.close()
